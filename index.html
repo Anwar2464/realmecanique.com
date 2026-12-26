@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
-<link rel="stylesheet" href="css/upgrade.css?v=5">
-<link rel="stylesheet" href="css/motion.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/upgrade.css?v=6">
+<link rel="stylesheet" href="css/motion.css?v=6">
 
 <style id="rm-motion-backgrounds">
 /* =========================================================
@@ -77,29 +77,8 @@
   .rm-scene{opacity:.52}
   .rm-label{display:none}
 }
-@media(prefers-reduced-motion:reduce){
-  .rm-spin,.rm-spin-rev,.rm-float,.rm-float2,.rm-draw,.rm-flow,.rm-pulse,.rm-sweep{
-    animation:none!important
-  }
-}
+
 </style>
-<script id="rm-motion-pref">
-/* Respect "reduce motion" by default, but let the visitor turn animations on (button in js/motion.js). */
-(function(){
-  var choice=null;
-  try{choice=localStorage.getItem("rmMotion");}catch(e){}
-  window.rmPrefersCalm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.rmCalm=window.rmPrefersCalm && choice!=="on";
-  if(!window.rmPrefersCalm || window.rmCalm) return;
-  [].forEach.call(document.styleSheets,function(sheet){
-    var rules; try{rules=sheet.cssRules;}catch(e){return;}
-    [].forEach.call(rules,function(r){
-      if(!r.media || r.media.mediaText.indexOf("prefers-reduced-motion")<0) return;
-      r.media.mediaText=/no-preference/.test(r.media.mediaText)?"all":"not all";
-    });
-  });
-})();
-</script>
 
 <script type="application/ld+json">
 {
@@ -670,8 +649,7 @@
 
   // Subtle mouse parallax, applied only to the decorative layer.
   const layers=[...document.querySelectorAll(".rm-scene")];
-  if(!window.rmCalm &&
-     window.matchMedia("(pointer:fine)").matches){
+  if(window.matchMedia("(pointer:fine)").matches){
     let ticking=false;
     window.addEventListener("pointermove",function(e){
       if(ticking) return;
@@ -690,8 +668,8 @@
 })();
 </script>
 
-<script src="js/main.js?v=5" defer></script>
-<script src="js/upgrade.js?v=5" defer></script>
-<script src="js/motion.js?v=5" defer></script>
+<script src="js/main.js?v=6" defer></script>
+<script src="js/upgrade.js?v=6" defer></script>
+<script src="js/motion.js?v=6" defer></script>
 </body>
 </html>

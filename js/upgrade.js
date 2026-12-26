@@ -1,14 +1,14 @@
 /* RÉAL MÉCANIQUE — Premium Industrial layer (v3) : injecté sans casser main.js */
 (function(){"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calm=window.rmCalm,fine=matchMedia("(pointer:fine)").matches;
+const fine=matchMedia("(pointer:fine)").matches;
 /* Hero : bras robotisé + HUD */
 const hero=$(".hero");
 if(hero){hero.insertAdjacentHTML("beforeend",
 '<svg class="rm-robot" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#e9eef5"/><stop offset="1" stop-color="#8896a8"/></linearGradient></defs><ellipse cx="150" cy="284" rx="90" ry="8" fill="rgba(0,0,0,.25)"/><rect x="95" y="258" width="110" height="22" rx="4" fill="#3b4657"/><g class="a1"><rect x="138" y="150" width="24" height="112" rx="6" fill="url(#rg)"/><circle cx="150" cy="150" r="16" fill="#D8232A"/><g class="a2"><rect x="150" y="141" width="88" height="18" rx="6" fill="url(#rg)"/><circle cx="238" cy="148" r="11" fill="#1E6FD9"/><g class="a3"><rect x="238" y="140" width="30" height="8" rx="3" fill="#3b4657"/><rect x="238" y="150" width="30" height="8" rx="3" fill="#3b4657"/></g></g></g></svg>'+
 '<div class="hud" aria-hidden="true"><i></i>X <b id="hx">000.00</b> · Y <b id="hy">000.00</b> · Z <b>012.50</b><br>PRÉCISION · USINAGE · QUALITÉ · PRODUCTION</div>');
 const hx=$("#hx"),hy=$("#hy"),rb=$(".rm-robot");
-addEventListener("pointermove",e=>{if(!fine||calm)return;
+addEventListener("pointermove",e=>{if(!fine)return;
 const r=hero.getBoundingClientRect();hero.style.setProperty("--mx",(e.clientX-r.left)+"px");hero.style.setProperty("--my",(e.clientY-r.top)+"px");
 hero.style.setProperty("--gx",(e.clientX/innerWidth-.5)*-24);hero.style.setProperty("--gy",(e.clientY/innerHeight-.5)*-24);
 hx.textContent=(e.clientX/4).toFixed(2).padStart(6,"0");hy.textContent=(e.clientY/4).toFixed(2).padStart(6,"0");
@@ -51,7 +51,7 @@ swap(".context-row.reverse .context-visual img[alt^='Environnement industriel et
 swap("#approche .context-visual img","assets/generated/automation-workshop.jpg");
 
 /* Interactions : tilt 3D + lumière curseur + boutons magnétiques */
-if(fine&&!calm){
+if(fine){
 $$(".service,.reference-logo-card,.tilt3d").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");c.style.transform="perspective(800px) rotateX("+(.5-y)*6+"deg) rotateY("+(x-.5)*8+"deg) translateZ(6px)"});c.addEventListener("pointerleave",()=>c.style.transform="")});
 $$(".btn.p").forEach(b=>{b.classList.add("magnetic");b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.12)+"px,"+((e.clientY-r.top-r.height/2)*.2-2)+"px)"});b.addEventListener("pointerleave",()=>b.style.transform="")})}
 })();

@@ -155,13 +155,11 @@ footer nav a:hover{color:#fff}
   .mobile-bar a{padding:15px;text-align:center;text-decoration:none;font:700 17px "Barlow Condensed",sans-serif}
   .mobile-bar a.p{background:var(--red);color:#fff}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.service{transition:none}}
+
 
 .service,.feature-grid article,.reference-grid article,.process>div{opacity:1;transform:none}
-@media (prefers-reduced-motion:no-preference){
   .service,.feature-grid article,.reference-grid article,.process>div{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
   .service.visible,.feature-grid article.visible,.reference-grid article.visible,.process>div.visible{opacity:1;transform:none}
-}
 
 /* ===== Premium interaction layer ===== */
 body{cursor:none}
@@ -273,10 +271,7 @@ section{overflow:hidden}
   .journey-strip>div:last-child{border-bottom:0!important}
   .hero::before,.journey::before,.quality::before,.references::before{left:10px}
 }
-@media(prefers-reduced-motion:reduce){
-  .logo-frame,.journey-card,.reveal-rm{transition:none!important}
-  .hero::after,.journey::after,.quality::after,.references::after{animation:none}
-}
+
 
 /* =========================================================
    V2.4 — Industrial photo backgrounds + reference logos
@@ -371,7 +366,7 @@ section{overflow:hidden}
 @keyframes cvPulse{0%,100%{transform:scale(.9);opacity:.75}50%{transform:scale(1.18);opacity:1}}
 @media(max-width:900px){.context-row,.context-row.reverse{grid-template-columns:1fr}.context-row.reverse .context-copy{order:0}.context-visual{min-height:270px}.about .context-visual,#services .context-visual,#approche .context-visual,.quality .context-visual,.contact .context-visual{height:280px}}
 @media(max-width:600px){.hero-context{height:155px;min-height:155px}.context-row{margin-top:28px;gap:22px}.context-visual{border-radius:7px}.context-visual .cv-title{left:16px;bottom:17px}.context-visual .cv-label{left:16px;top:16px}.context-visual .cv-dot{right:16px;top:16px}}
-@media(prefers-reduced-motion:reduce){.context-visual,.context-visual::after,.context-visual .cv-dot{animation:none!important}.context-visual img{transform:none!important}}
+
 
 /* V2.6 — Clean industrial showcase + interactive material pieces */
 .industrial-showcase{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
@@ -405,7 +400,7 @@ section{overflow:hidden}
 .material-item:hover::after,.material-item.active::after,.material-item:focus-visible::after{transform:scaleX(1);opacity:1}
 @media(max-width:900px){.industrial-showcase{grid-template-columns:1fr}.material-interactive{grid-template-columns:repeat(2,minmax(130px,1fr))}}
 @media(max-width:520px){.showcase-card{min-height:280px}.showcase-copy{left:18px;bottom:18px}.material-interactive{grid-template-columns:1fr 1fr;gap:9px}.material-item{min-height:112px;padding:12px}.material-piece{right:5px;transform:translate3d(15px,8px,0) scale(.65)}.material-item span{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.showcase-scan{animation:none}.showcase-card img{transition:none}.material-item,.material-piece{transition:none}}
+
 
 /* V2.7 — User-supplied industrial photography, integrated as live contextual visuals */
 .context-visual img[src*="user-industrial"],
@@ -434,11 +429,11 @@ section{overflow:hidden}
 .hero-context img,.context-visual img{will-change:transform}
 @keyframes rmLightSweep{0%,45%{transform:translateX(-115%)}65%,100%{transform:translateX(115%)}}
 @keyframes rmScan{0%{top:-5%;opacity:0}12%{opacity:.8}72%{opacity:.8}100%{top:105%;opacity:0}}
-@media(prefers-reduced-motion:reduce){.context-visual::before,.showcase-card::before,.industrial-visual::before,.service-photo-card::before,.context-visual::after,.showcase-card::after,.industrial-visual::after{animation:none}.context-visual:hover,.showcase-card:hover,.industrial-visual:hover{transform:none}}
+
 .rm-3d-badge{position:absolute;right:4%;bottom:6%;width:118px;height:118px;border:1px solid rgba(30,111,217,.24);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.76);box-shadow:0 18px 42px rgba(11,42,91,.14);transform-style:preserve-3d;animation:rmBadgeFloat 4.8s ease-in-out infinite;z-index:5;backdrop-filter:blur(6px)}
 .rm-3d-badge span{width:44px;height:44px;border-radius:9px;border:7px solid var(--navy);border-right-color:var(--blue);border-bottom-color:var(--red);transform:rotate(35deg);box-shadow:10px 12px 0 rgba(30,111,217,.08)}
 .rm-3d-badge b{position:absolute;bottom:18px;font:700 9px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;color:var(--navy)}
 .rm-3d-badge i{position:absolute;top:11px;right:16px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px var(--rm-red-glow);animation:rmNode 1.8s infinite}
 @keyframes rmBadgeFloat{0%,100%{transform:translate3d(0,0,0) rotateX(0) rotateY(0)}50%{transform:translate3d(0,-9px,18px) rotateX(7deg) rotateY(-7deg)}}
 @media(max-width:600px){.rm-3d-badge{width:82px;height:82px;right:5%;bottom:4%}.rm-3d-badge span{width:30px;height:30px;border-width:5px}.rm-3d-badge b{font-size:7px;bottom:11px}}
-@media(prefers-reduced-motion:reduce){.rm-3d-badge,.rm-3d-badge i{animation:none}}
+

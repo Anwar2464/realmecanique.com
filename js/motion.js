@@ -1,23 +1,9 @@
-/* RÉAL MÉCANIQUE — transitions entre sections + bouton d'activation des animations.
-   window.rmCalm / window.rmPrefersCalm sont définis par le script #rm-motion-pref du <head>. */
+/* RÉAL MÉCANIQUE — transitions entre sections. */
 (function(){
   "use strict";
   const d=document;
 
-  // Shown only to visitors whose device asks for reduced motion.
-  if(window.rmPrefersCalm){
-    const b=d.createElement("button"), on=!window.rmCalm;
-    b.type="button";
-    b.className="rm-motion-btn"+(on?" on":"");
-    b.textContent=on?"Désactiver les animations":"Activer les animations";
-    b.addEventListener("click",()=>{
-      try{localStorage.setItem("rmMotion",on?"off":"on");}catch(e){return;}
-      location.reload();
-    });
-    d.body.append(b);
-  }
-
-  if(window.rmCalm || !Element.prototype.animate) return;
+  if(!Element.prototype.animate) return;
 
   const pts=[];
   for(let i=0;i<24;i++){const a=i*Math.PI/12,r=i%2?37:46;pts.push((50+Math.cos(a)*r).toFixed(1)+","+(50+Math.sin(a)*r).toFixed(1));}

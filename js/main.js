@@ -20,7 +20,7 @@
 
   // Accessible reveal: content remains visible if motion/observer is unavailable.
   const reveal=d.querySelectorAll(".service,.feature-grid article,.reference-grid article,.process>div");
-  if("IntersectionObserver" in window && !window.rmCalm){
+  if("IntersectionObserver" in window){
     const io=new IntersectionObserver((entries,obs)=>{
       entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");obs.unobserve(entry.target);}});
     },{threshold:.1});
@@ -46,7 +46,7 @@
   }else document.body.classList.add("no-custom-cursor");
 
   // Subtle 3D tilt for the logo only. Disabled for touch/reduced motion.
-  if(fine.matches && !window.rmCalm){
+  if(fine.matches){
     const frame=d.querySelector(".logo-frame");
     if(frame){
       frame.addEventListener("pointermove",e=>{
@@ -58,7 +58,7 @@
   }
 
   // Lightweight card tilt, capped to keep the industrial look professional.
-  if(fine.matches && !window.rmCalm){
+  if(fine.matches){
     d.querySelectorAll(".service,.reference-grid article").forEach(card=>{
       card.addEventListener("pointermove",e=>{
         const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -97,7 +97,6 @@
 /* V2.3 — section reveal, active navigation and controlled 3D tilt */
 (function(){
   "use strict";
-  const reduce=window.rmCalm;
   const fine=window.matchMedia("(pointer:fine)").matches;
   const revealTargets=document.querySelectorAll("section .w > *, .service, .feature-grid article, .reference-grid article, .journey-card");
   revealTargets.forEach(el=>el.classList.add("reveal-rm"));
@@ -119,7 +118,7 @@
     sections.forEach(s=>active.observe(s));
   }
 
-  if(fine && !reduce){
+  if(fine){
     document.querySelectorAll(".tilt-card,.service").forEach(card=>{
       let raf=0;
       card.addEventListener("pointermove",e=>{
@@ -143,10 +142,9 @@
 /* V2.5 — Live contextual photo motion: scroll + pointer depth */
 (function(){
   "use strict";
-  const reduce=window.rmCalm;
   const fine=window.matchMedia("(pointer:fine)").matches;
   const visuals=[...document.querySelectorAll(".context-visual")];
-  if(!visuals.length || reduce) return;
+  if(!visuals.length) return;
   let sx=0, sy=0, ticking=false;
   const render=()=>{
     ticking=false;
