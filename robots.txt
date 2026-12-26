@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://realmecanique.ma/sitemap.xml
+Sitemap: https://anwar2464.github.io/realmecanique.com/sitemap.xml
