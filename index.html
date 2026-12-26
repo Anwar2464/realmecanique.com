@@ -54,8 +54,8 @@
 }
 .rm-label.red{color:#d8232a}
 .hero,.about,.quality,.references,.contact,#services{position:relative;isolation:isolate}
-.hero>*:not(.rm-scene),.about>*:not(.rm-scene),.quality>*:not(.rm-scene),
-.references>*:not(.rm-scene),.contact>*:not(.rm-scene),#services>*:not(.rm-scene){
+/* :where() keeps specificity at 0 so absolutely positioned layers (robot, HUD, grid, labels) keep their own position */
+:where(.hero,.about,.quality,.references,.contact,#services)>:where(:not(.rm-scene)){
   position:relative;z-index:2
 }
 .rm-scene::after{
@@ -555,7 +555,7 @@
       const a=(i*Math.PI)/teeth, rr=i%2===0?r:r*.82;
       pts.push((cx+Math.cos(a)*rr)+","+(cy+Math.sin(a)*rr));
     }
-    return '<g class="'+cls+'"><polygon points="'+pts.join(" ")+'"/><circle class="ghost" cx="'+cx+'" cy="'+cy+'" r="'+(r*.42)+'"/><circle class="ghost" cx="'+cx+'" cy="'+cy+'" r="'+(r*.12)+'"/></g>';
+    return '<g class="'+cls+'"><polygon class="strong" points="'+pts.join(" ")+'"/><circle class="ghost" cx="'+cx+'" cy="'+cy+'" r="'+(r*.42)+'"/><circle class="ghost" cx="'+cx+'" cy="'+cy+'" r="'+(r*.12)+'"/></g>';
   }
 
   const scenes={
@@ -564,36 +564,36 @@
         '<g class="rm-navy" opacity=".18">'+
           gear(1000,150,72,12,"rm-spin")+gear(1090,260,42,10,"rm-spin-rev")+gear(925,275,30,9,"rm-spin")+
         '</g>'+
-        '<g class="rm-blue" opacity=".20 rm-float">'+
+        '<g class="rm-blue rm-float" opacity=".20">'+
           '<path class="strong" d="M740 430h350M790 455h280M820 480h220"/>'+
           '<path class="ghost" d="M780 410l130-35 125 35-125 35zM900 375v70"/>'+
         '</g>'+
-        '<path class="rm-red rm-flow" opacity=".28" d="M650 110 C820 70 930 85 1160 150"/>'
+        '<path class="rm-red strong rm-flow" opacity=".28" d="M650 110 C820 70 930 85 1160 150"/>'
       )+
       '<span class="rm-label">ENGINEERING · PRECISION · MOTION</span>',
 
     apropos:
       svg(
-        '<g class="rm-blue" opacity=".17 rm-float2">'+
+        '<g class="rm-blue rm-float2" opacity=".17">'+
           '<path class="strong" d="M710 305c35-60 95-60 125 0l-20 12c-18-38-48-38-66 0z"/>'+
           '<path class="strong" d="M835 305c35-60 95-60 125 0l-20 12c-18-38-48-38-66 0z"/>'+
           '<path class="ghost" d="M770 317c35 30 72 30 108 0"/>'+
           '<path class="ghost" d="M742 346c62 30 125 30 188 0"/>'+
         '</g>'+
         '<g class="rm-navy" opacity=".13">'+gear(1010,175,75,14,"rm-spin")+gear(1110,320,45,10,"rm-spin-rev")+'</g>'+
-        '<path class="rm-red rm-draw" opacity=".28" d="M680 500 C820 450 990 460 1140 390"/>'
+        '<path class="rm-red strong rm-draw" opacity=".28" d="M680 500 C820 450 990 460 1140 390"/>'
       )+
       '<span class="rm-label red">PARTENARIAT · CONFIANCE · SAVOIR-FAIRE</span>',
 
     services:
       svg(
         '<g class="rm-navy" opacity=".16">'+gear(1030,170,90,14,"rm-spin")+gear(1140,305,54,11,"rm-spin-rev")+gear(910,310,48,10,"rm-spin")+'</g>'+
-        '<g class="rm-blue" opacity=".20 rm-float">'+
+        '<g class="rm-blue rm-float" opacity=".20">'+
           '<path class="strong" d="M730 465h350M760 430h290M795 395h210"/>'+
           '<path class="ghost" d="M820 375v120M880 365v130M940 375v120M1000 385v110"/>'+
           '<path class="strong" d="M790 485l35-25h175l35 25"/>'+
         '</g>'+
-        '<path class="rm-red rm-flow" opacity=".25" d="M690 535h450"/>'
+        '<path class="rm-red strong rm-flow" opacity=".25" d="M690 535h450"/>'
       )+
       '<span class="rm-label">CNC · USINAGE · FRAISAGE · RECTIFICATION</span>',
 
@@ -601,20 +601,20 @@
       svg(
         '<g class="rm-blue" opacity=".20">'+
           '<path class="strong rm-flow" d="M650 180h430M650 250h430M650 320h430M650 390h430"/>'+
-          '<circle class="rm-pulse" cx="720" cy="180" r="8"/><circle class="rm-pulse" cx="880" cy="250" r="8"/><circle class="rm-pulse" cx="1020" cy="320" r="8"/>'+
+          '<circle class="fill rm-pulse" cx="720" cy="180" r="8"/><circle class="fill rm-pulse" cx="880" cy="250" r="8"/><circle class="fill rm-pulse" cx="1020" cy="320" r="8"/>'+
         '</g>'+
-        '<g class="rm-navy" opacity=".15 rm-float2">'+
+        '<g class="rm-navy rm-float2" opacity=".15">'+
           '<rect class="ghost" x="730" y="145" width="330" height="290" rx="10"/>'+
           '<path class="ghost" d="M770 190h250M770 230h190M770 270h220"/>'+
           '<path class="strong" d="M790 350l55 48 135-145"/>'+
         '</g>'+
-        '<path class="rm-red rm-sweep" opacity=".35" d="M650 500h470"/>'
+        '<path class="rm-red strong rm-sweep" opacity=".35" d="M650 500h470"/>'
       )+
       '<span class="rm-label red">CONTROL · SUIVI · TRAÇABILITÉ</span>',
 
     references:
       svg(
-        '<g class="rm-blue" opacity=".18 rm-float">'+
+        '<g class="rm-blue rm-float" opacity=".18">'+
           '<path class="strong" d="M650 470h470"/>'+
           '<path class="strong" d="M680 470v-115h70v115M770 470v-170h80v170M870 470v-210h90v210M980 470v-140h70v140"/>'+
           '<path class="ghost" d="M700 335h30M795 315h30M900 285h30M1005 315h20"/>'+
@@ -624,13 +624,13 @@
           '<circle class="ghost" cx="710" cy="315" r="18"/><circle class="ghost" cx="1050" cy="315" r="18"/>'+
           '<path class="ghost" d="M720 245l40 35 60-55 55 45 70-65 70 45"/>'+
         '</g>'+
-        '<path class="rm-red rm-flow" opacity=".3" d="M620 520 C790 470 980 500 1160 450"/>'
+        '<path class="rm-red strong rm-flow" opacity=".3" d="M620 520 C790 470 980 500 1160 450"/>'
       )+
       '<span class="rm-label">AUTOMOBILE · AÉRONAUTIQUE · INDUSTRIE</span>',
 
     contact:
       svg(
-        '<g class="rm-blue" opacity=".18 rm-float">'+
+        '<g class="rm-blue rm-float" opacity=".18">'+
           '<circle class="strong" cx="980" cy="280" r="155"/>'+
           '<ellipse class="ghost" cx="980" cy="280" rx="155" ry="65"/><ellipse class="ghost" cx="980" cy="280" rx="65" ry="155"/>'+
           '<path class="ghost" d="M825 280h310M980 125v310"/>'+
