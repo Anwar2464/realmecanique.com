@@ -1,7 +1,7 @@
 /* RÉAL MÉCANIQUE — Premium Industrial layer (v3) : injecté sans casser main.js */
 (function(){"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer:fine)").matches;
+const calm=window.rmCalm,fine=matchMedia("(pointer:fine)").matches;
 /* Hero : bras robotisé + HUD */
 const hero=$(".hero");
 if(hero){hero.insertAdjacentHTML("beforeend",

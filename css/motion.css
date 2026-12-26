@@ -1,0 +1,19 @@
+/* RÉAL MÉCANIQUE — transitions entre sections + bouton d'activation des animations */
+.rm-wipe{position:fixed;inset:0;z-index:9990;overflow:hidden;visibility:hidden;pointer-events:none}
+.rm-wipe.run{visibility:visible;pointer-events:auto}
+.rm-wipe i{position:absolute;top:0;bottom:0;left:-15%;width:130%;transform:translate3d(-115%,0,0) skewX(-8deg);will-change:transform}
+.rm-wipe i:nth-child(1){background:#D8232A}
+.rm-wipe i:nth-child(2){background:#1E6FD9}
+.rm-wipe i:nth-child(3){background:linear-gradient(120deg,#07152b,#0B2A5B 60%,#12408a)}
+.rm-wipe-mark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;opacity:0}
+.rm-wipe-mark svg{width:96px;height:96px;fill:none;stroke:#cfe0f7;stroke-width:3;animation:rmSpin 3s linear infinite}
+.rm-wipe-mark b{padding:0 20px;font:700 clamp(26px,4vw,46px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.rm-motion-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#D8232A;color:#fff;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;box-shadow:0 14px 34px rgba(7,21,43,.35)}
+.rm-motion-btn::before{content:"";border-left:11px solid #fff;border-block:7px solid transparent}
+.rm-motion-btn.on{background:#0B2A5B;min-height:40px;padding:0 14px;font-size:14px}
+.rm-motion-btn.on::before{width:9px;height:11px;border:solid #fff;border-width:0 3px;box-sizing:border-box}
+.rm-motion-btn:focus-visible{outline:3px solid #1E6FD9;outline-offset:3px}
+@media(max-width:900px){.rm-motion-btn{right:12px;bottom:62px}}
+@media print{.rm-motion-btn,.rm-wipe{display:none}}
+/* html{scroll-padding-top} already clears the fixed header; don't offset twice */
+.hero,.journey,.quality,.references,.contact{scroll-margin-top:0}
